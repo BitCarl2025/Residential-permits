@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permisos Residenciales – Boca Raton & Palm Beach County</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; padding: 16px; }
+
+  .container { max-width: 900px; margin: 0 auto; }
+  .title { text-align: center; font-size: 14px; font-weight: 600; color: #666; margin-bottom: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .subtitle { text-align: center; font-size: 12px; color: #999; margin-bottom: 16px; }
+
+  .layout { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
+
+  .house-wrap { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  svg.house { width: 100%; height: auto; display: block; }
+
+  .zone { cursor: pointer; transition: opacity 0.15s; }
+  .zone:hover { opacity: 0.85; }
+  .zone.active rect, .zone.active polygon, .zone.active ellipse, .zone.active path { filter: brightness(0.88); }
+
+  .zone-label { font-size: 10px; font-weight: 700; fill: white; pointer-events: none; text-anchor: middle; dominant-baseline: middle; }
+  .zone-label-dark { fill: #333; }
+
+  .panel { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); min-height: 300px; }
+  .panel-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 260px; color: #bbb; text-align: center; gap: 8px; }
+  .panel-placeholder p { font-size: 13px; }
+
+  .panel-content { display: none; }
+  .panel-content.show { display: block; }
+
+  .panel-zone-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; padding: 4px 8px; border-radius: 6px; display: inline-block; }
+  .panel-title { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px; }
+
+  .permit-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .permit-item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #f8f8f8; border: 1px solid #eee; }
+  .permit-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .permit-info { flex: 1; }
+  .permit-name { font-size: 12px; font-weight: 600; color: #1a1a1a; line-height: 1.3; }
+  .permit-desc { font-size: 11px; color: #888; margin-top: 2px; line-height: 1.4; }
+
+  .links-section { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f0; }
+  .links-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #aaa; margin-bottom: 8px; }
+  .link-btn { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 8px; text-decoration: none; font-size: 11px; font-weight: 600; margin-bottom: 6px; transition: opacity 0.15s; }
+  .link-btn:hover { opacity: 0.8; }
+  .link-btn.boca { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .link-btn.pbc  { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+  .link-btn-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .link-btn.boca .link-btn-dot { background: #2563eb; }
+  .link-btn.pbc  .link-btn-dot { background: #16a34a; }
+
+  .legend { display: flex; justify-content: center; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #666; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  @media (max-width: 640px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="title">Permisos Residenciales</div>
+  <div class="subtitle">Haz clic en cualquier parte de la casa · Boca Raton &amp; Palm Beach County</div>
+
+  <div class="layout">
+    <div class="house-wrap">
+      <svg class="house" viewBox="0 0 480 380" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="480" height="380" fill="#e8f4fd" rx="8"/>
+        <rect x="0" y="310" width="480" height="70" fill="#c8e6c9"/>
+        <rect x="0" y="308" width="480" height="6" fill="#81c784"/>
+        <circle cx="430" cy="50" r="24" fill="#fdd835" opacity="0.7"/>
+        <ellipse cx="80" cy="40" rx="30" ry="14" fill="white" opacity="0.8"/>
+        <ellipse cx="100" cy="34" rx="22" ry="12" fill="white" opacity="0.8"/>
+        <ellipse cx="200" cy="30" rx="25" ry="11" fill="white" opacity="0.7"/>
+        <polygon points="160,380 210,310 270,310 320,380" fill="#bdbdbd"/>
+        <polygon points="175,380 210,315 270,315 305,380" fill="#e0e0e0" opacity="0.5"/>
+
+        <g class="zone" data-zone="pool" onclick="selectZone('pool')">
+          <rect x="370" y="312" width="80" height="45" fill="#4dd0e1" rx="8"/>
+          <text class="zone-label" x="410" y="331" font-size="9">POOL/</text>
+          <text class="zone-label" x="410" y="343" font-size="9">SPA</text>
+        </g>
+
+        <rect x="80" y="200" width="320" height="115" fill="#efebe9" rx="4"/>
+        <line x1="80" y1="220" x2="400" y2="220" stroke="#ddd0cc" stroke-width="1"/>
+        <line x1="80" y1="240" x2="400" y2="240" stroke="#ddd0cc" stroke-width="1"/>
+        <line x1="80" y1="260" x2="400" y2="260" stroke="#ddd0cc" stroke-width="1"/>
+        <line x1="80" y1="280" x2="400" y2="280" stroke="#ddd0cc" stroke-width="1"/>
+        <line x1="80" y1="300" x2="400" y2="300" stroke="#ddd0cc" stroke-width="1"/>
+
+        <g class="zone" data-zone="foundation" onclick="selectZone('foundation')">
+          <rect x="80" y="308" width="320" height="18" fill="#90a4ae"/>
+          <text class="zone-label" x="240" y="318" font-size="9">FOUNDATION / STRUCTURE</text>
+        </g>
+
+        <g class="zone" data-zone="roof" onclick="selectZone('roof')">
+          <polygon points="60,205 240,100 420,205" fill="#ef5350"/>
+          <polygon points="60,205 240,106 420,205 420,200 240,95 60,200" fill="#e53935"/>
+          <text class="zone-label" x="240" y="178" font-size="11">ROOF</text>
+          <text class="zone-label" x="240" y="191" font-size="9">Clic aquí</text>
+        </g>
+
+        <g class="zone" data-zone="chimney" onclick="selectZone('chimney')">
+          <rect x="300" y="110" width="36" height="70" fill="#8d6e63"/>
+          <rect x="297" y="106" width="42" height="10" fill="#795548"/>
+          <text class="zone-label" x="318" y="148" font-size="8">CHIM</text>
+        </g>
+
+        <g class="zone" data-zone="garage" onclick="selectZone('garage')">
+          <rect x="290" y="220" width="110" height="95" fill="#e0e0e0" rx="2"/>
+          <rect x="294" y="224" width="102" height="18" fill="#bdbdbd" rx="1"/>
+          <rect x="294" y="246" width="102" height="18" fill="#bdbdbd" rx="1"/>
+          <rect x="294" y="268" width="102" height="18" fill="#bdbdbd" rx="1"/>
+          <rect x="294" y="290" width="102" height="18" fill="#bdbdbd" rx="1"/>
+          <line x1="345" y1="224" x2="345" y2="308" stroke="#aaa" stroke-width="1"/>
+          <text class="zone-label zone-label-dark" x="345" y="255" font-size="10">GARAGE</text>
+        </g>
+
+        <g class="zone" data-zone="door" onclick="selectZone('door')">
+          <rect x="200" y="245" width="50" height="70" fill="#5c6bc0" rx="3"/>
+          <rect x="204" y="249" width="19" height="30" fill="#7986cb" rx="1"/>
+          <rect x="227" y="249" width="19" height="30" fill="#7986cb" rx="1"/>
+          <circle cx="222" cy="285" r="3" fill="#ffd54f"/>
+          <text class="zone-label" x="225" y="302" font-size="8">DOOR</text>
+        </g>
+
+        <g class="zone" data-zone="windows" onclick="selectZone('windows')">
+          <rect x="100" y="232" width="55" height="45" fill="#81d4fa" rx="3"/>
+          <line x1="127" y1="232" x2="127" y2="277" stroke="white" stroke-width="2"/>
+          <line x1="100" y1="254" x2="155" y2="254" stroke="white" stroke-width="2"/>
+          <rect x="170" y="232" width="55" height="45" fill="#81d4fa" rx="3"/>
+          <line x1="197" y1="232" x2="197" y2="277" stroke="white" stroke-width="2"/>
+          <line x1="170" y1="254" x2="225" y2="254" stroke="white" stroke-width="2"/>
+          <text class="zone-label zone-label-dark" x="127" y="220" font-size="8">WINDOWS</text>
+        </g>
+
+        <g class="zone" data-zone="electrical" onclick="selectZone('electrical')">
+          <rect x="80" y="230" width="18" height="40" fill="#ffa726" rx="2"/>
+          <line x1="89" y1="234" x2="89" y2="244" stroke="white" stroke-width="1.5"/>
+          <line x1="89" y1="248" x2="89" y2="258" stroke="white" stroke-width="1.5"/>
+          <line x1="89" y1="262" x2="89" y2="266" stroke="white" stroke-width="1.5"/>
+          <text class="zone-label" x="47" y="250" font-size="8" fill="#e65100">ELEC</text>
+        </g>
+
+        <g class="zone" data-zone="plumbing" onclick="selectZone('plumbing')">
+          <rect x="400" y="240" width="18" height="50" fill="#42a5f5" rx="2"/>
+          <circle cx="409" cy="238" r="5" fill="#1565c0"/>
+          <text class="zone-label" x="434" y="265" font-size="8" fill="#0d47a1">PLUMB</text>
+        </g>
+
+        <g class="zone" data-zone="hvac" onclick="selectZone('hvac')">
+          <rect x="355" y="318" width="55" height="32" fill="#78909c" rx="4"/>
+          <rect x="358" y="321" width="49" height="26" fill="#90a4ae" rx="2"/>
+          <line x1="362" y1="325" x2="362" y2="343" stroke="#607d8b" stroke-width="1"/>
+          <line x1="369" y1="325" x2="369" y2="343" stroke="#607d8b" stroke-width="1"/>
+          <line x1="376" y1="325" x2="376" y2="343" stroke="#607d8b" stroke-width="1"/>
+          <line x1="383" y1="325" x2="383" y2="343" stroke="#607d8b" stroke-width="1"/>
+          <line x1="390" y1="325" x2="390" y2="343" stroke="#607d8b" stroke-width="1"/>
+          <line x1="397" y1="325" x2="397" y2="343" stroke="#607d8b" stroke-width="1"/>
+          <text class="zone-label" x="382" y="360" font-size="9" fill="#37474f">HVAC/AC</text>
+        </g>
+
+        <g class="zone" data-zone="solar" onclick="selectZone('solar')">
+          <rect x="150" y="148" width="60" height="32" fill="#fdd835" rx="2" transform="rotate(-27, 180, 164)"/>
+          <line x1="150" y1="156" x2="192" y2="138" stroke="#f9a825" stroke-width="1"/>
+          <line x1="150" y1="164" x2="192" y2="146" stroke="#f9a825" stroke-width="1"/>
+          <line x1="164" y1="150" x2="156" y2="170" stroke="#f9a825" stroke-width="1"/>
+          <line x1="176" y1="144" x2="168" y2="164" stroke="#f9a825" stroke-width="1"/>
+          <text class="zone-label" x="158" y="183" font-size="8">SOLAR</text>
+        </g>
+      </svg>
+
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#2563eb"></div>Boca Raton</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#16a34a"></div>Palm Beach County</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-placeholder" id="placeholder">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <p>Toca cualquier<br>parte de la casa</p>
+      </div>
+      <div class="panel-content" id="panel-content"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const zones = {
+  roof: {
+    name: "Roofing", color: "#ef5350", bg: "#ffeaea", emoji: "🏠",
+    permits: [
+      { icon: "🔨", name: "Roof Replacement Permit", desc: "Required for full re-roof. Submit Notice of Commencement + NOA." },
+      { icon: "🔩", name: "Roof Repair Permit", desc: "Repairs over 25% of roof area require permit." },
+      { icon: "📋", name: "Florida Product Approval", desc: "All roofing materials must have FL Product Approval (NOA)." },
+    ],
+    links: {
+      boca: { label: "Boca: One & Two Family Checklist", url: "https://myboca.us/164/One-Two-Family" },
+      pbc:  { label: "PBC: Roofing Permits", url: "https://discover.pbc.gov/pzb/building/Pages/Permit-Center.aspx" }
+    }
+  },
+  windows: {
+    name: "Windows & Doors", color: "#29b6f6", bg: "#e1f5fe", emoji: "🪟",
+    permits: [
+      { icon: "🪟", name: "Window/Door Replacement", desc: "Impact-rated required in PBC & Boca for hurricane zone." },
+      { icon: "📐", name: "Florida Product Approval", desc: "NOA required. Installation must follow approved drawings." },
+      { icon: "🔍", name: "Inspection Required", desc: "Rough-in and final inspection by building official." },
+    ],
+    links: {
+      boca: { label: "Boca eHub – Apply Online", url: "https://www.myboca.us/2235/Boca-eHub" },
+      pbc:  { label: "PBC ePZB Portal", url: "https://pbc.gov/ePZB.Admin.WebSPA/" }
+    }
+  },
+  door: {
+    name: "Doors", color: "#5c6bc0", bg: "#ede7f6", emoji: "🚪",
+    permits: [
+      { icon: "🚪", name: "Exterior Door Permit", desc: "Impact-rated door required. Must meet FBC Section 1609." },
+      { icon: "📐", name: "Florida Product Approval", desc: "Door and frame must have FL Product Approval." },
+      { icon: "🔍", name: "Final Inspection", desc: "Inspection required before closing permit." },
+    ],
+    links: {
+      boca: { label: "Boca: Permit Application Forms", url: "https://myboca.us/245/Permit-Application-Forms" },
+      pbc:  { label: "PBC ePermits", url: "https://www.pbcgov.org/epermits/main/home.aspx" }
+    }
+  },
+  electrical: {
+    name: "Electrical", color: "#ffa726", bg: "#fff3e0", emoji: "⚡",
+    permits: [
+      { icon: "⚡", name: "Electrical Permit", desc: "Required for panel upgrades, new circuits, rewiring." },
+      { icon: "🔌", name: "EV Charger Permit", desc: "Level 2 charger installation requires electrical permit." },
+      { icon: "💡", name: "Generator Permit", desc: "Whole-home standby generator requires permit + inspections." },
+      { icon: "🔍", name: "Rough & Final Inspections", desc: "Must pass rough-in before drywall and final before use." },
+    ],
+    links: {
+      boca: { label: "Boca: Building Permits & Inspections", url: "https://myboca.us/157/Building-Permits-and-Inspections" },
+      pbc:  { label: "PBC: Building Division", url: "https://discover.pbc.gov/pzb/building/Pages/Permit-Center.aspx" }
+    }
+  },
+  plumbing: {
+    name: "Plomería", color: "#42a5f5", bg: "#e3f2fd", emoji: "🚿",
+    permits: [
+      { icon: "🚿", name: "Plumbing Permit", desc: "Water heater replacement, re-piping, new fixtures." },
+      { icon: "🌊", name: "Water Heater Permit", desc: "Always required — even simple replacements." },
+      { icon: "🪠", name: "Sewer/Septic Work", desc: "Requires separate permit + health dept. approval in PBC." },
+    ],
+    links: {
+      boca: { label: "Boca eHub – Apply Online", url: "https://www.myboca.us/2235/Boca-eHub" },
+      pbc:  { label: "PBC ePermits", url: "https://www.pbcgov.org/epermits/main/home.aspx" }
+    }
+  },
+  hvac: {
+    name: "HVAC / A/C", color: "#78909c", bg: "#eceff1", emoji: "❄️",
+    permits: [
+      { icon: "❄️", name: "A/C Replacement Permit", desc: "Required even for like-for-like AC unit replacement in FL." },
+      { icon: "🌬️", name: "Ductwork Permit", desc: "New or modified duct systems require permit." },
+      { icon: "🔍", name: "Energy Compliance", desc: "Must meet FL Energy Code — Manual J load calc required." },
+    ],
+    links: {
+      boca: { label: "Boca: Permit Application Forms", url: "https://myboca.us/245/Permit-Application-Forms" },
+      pbc:  { label: "PBC: Building Division", url: "https://discover.pbc.gov/pzb/building/Pages/Permit-Center.aspx" }
+    }
+  },
+  garage: {
+    name: "Garage", color: "#bdbdbd", bg: "#f5f5f5", emoji: "🚗",
+    permits: [
+      { icon: "🚗", name: "Garage Door Replacement", desc: "Impact-rated required. Must have FL Product Approval." },
+      { icon: "🏗️", name: "Garage Addition/Conversion", desc: "Full building permit + plans required." },
+      { icon: "⚡", name: "Garage Electrical", desc: "Sub-panel or circuits in garage require electrical permit." },
+    ],
+    links: {
+      boca: { label: "Boca: One & Two Family Checklist", url: "https://myboca.us/164/One-Two-Family" },
+      pbc:  { label: "PBC ePZB Portal", url: "https://pbc.gov/ePZB.Admin.WebSPA/" }
+    }
+  },
+  pool: {
+    name: "Pool / Spa", color: "#00acc1", bg: "#e0f7fa", emoji: "🏊",
+    permits: [
+      { icon: "🏊", name: "Pool Construction Permit", desc: "Building, electrical, plumbing & mechanical permits required." },
+      { icon: "🔒", name: "Pool Barrier / Fence", desc: "Child safety barrier mandatory — separate permit." },
+      { icon: "🌊", name: "Spa / Hot Tub", desc: "Requires same permit package as pool." },
+      { icon: "💡", name: "Pool Electrical Bonding", desc: "GFCI + bonding required per NEC 680." },
+    ],
+    links: {
+      boca: { label: "Boca: Building Permits & Inspections", url: "https://myboca.us/157/Building-Permits-and-Inspections" },
+      pbc:  { label: "PBC ePermits", url: "https://www.pbcgov.org/epermits/main/home.aspx" }
+    }
+  },
+  solar: {
+    name: "Solar Panels", color: "#f9a825", bg: "#fffde7", emoji: "☀️",
+    permits: [
+      { icon: "☀️", name: "Solar Permit", desc: "Required for PV installation. Submit structural & electrical plans." },
+      { icon: "⚡", name: "Electrical Permit", desc: "Inverter + interconnection with utility requires electrical permit." },
+      { icon: "🏠", name: "Structural Review", desc: "Roof must support load — engineer's letter may be required." },
+      { icon: "🔋", name: "Battery Storage", desc: "Separate permit if adding battery backup system." },
+    ],
+    links: {
+      boca: { label: "Boca eHub – Apply Online", url: "https://www.myboca.us/2235/Boca-eHub" },
+      pbc:  { label: "PBC: Building Division", url: "https://discover.pbc.gov/pzb/building/Pages/Permit-Center.aspx" }
+    }
+  },
+  chimney: {
+    name: "Chimney / Fireplace", color: "#8d6e63", bg: "#efebe9", emoji: "🔥",
+    permits: [
+      { icon: "🔥", name: "Fireplace / Chimney Permit", desc: "New or rebuilt chimneys require building permit." },
+      { icon: "🌬️", name: "Gas Fireplace", desc: "Gas line addition requires mechanical + gas permit." },
+    ],
+    links: {
+      boca: { label: "Boca: Permit Application Forms", url: "https://myboca.us/245/Permit-Application-Forms" },
+      pbc:  { label: "PBC ePermits", url: "https://www.pbcgov.org/epermits/main/home.aspx" }
+    }
+  },
+  foundation: {
+    name: "Foundation / Structure", color: "#90a4ae", bg: "#eceff1", emoji: "🏗️",
+    permits: [
+      { icon: "🏗️", name: "Structural Permit", desc: "Any structural modification requires building permit + engineer drawings." },
+      { icon: "🧱", name: "Additions", desc: "Room additions require full set of construction documents." },
+      { icon: "🔍", name: "Foundation Work", desc: "Underpinning or slab work requires geotechnical review." },
+    ],
+    links: {
+      boca: { label: "Boca: One & Two Family Checklist", url: "https://myboca.us/164/One-Two-Family" },
+      pbc:  { label: "PBC ePZB Portal", url: "https://pbc.gov/ePZB.Admin.WebSPA/" }
+    }
+  },
+};
+
+function selectZone(key) {
+  const z = zones[key];
+  if (!z) return;
+  document.querySelectorAll('.zone').forEach(el => el.classList.remove('active'));
+  const el = document.querySelector('[data-zone="' + key + '"]');
+  if (el) el.classList.add('active');
+  document.getElementById('placeholder').style.display = 'none';
+  const content = document.getElementById('panel-content');
+  content.classList.add('show');
+  content.innerHTML =
+    '<div>' +
+    '<span class="panel-zone-name" style="background:' + z.bg + ';color:' + z.color + '">' + z.emoji + ' ' + z.name + '</span>' +
+    '<div class="panel-title">Permisos requeridos</div>' +
+    '<ul class="permit-list">' +
+    z.permits.map(function(p) {
+      return '<li class="permit-item"><span class="permit-icon">' + p.icon + '</span><div class="permit-info"><div class="permit-name">' + p.name + '</div><div class="permit-desc">' + p.desc + '</div></div></li>';
+    }).join('') +
+    '</ul>' +
+    '<div class="links-section">' +
+    '<div class="links-title">Aplicar online</div>' +
+    '<a class="link-btn boca" href="' + z.links.boca.url + '" target="_blank"><span class="link-btn-dot"></span>' + z.links.boca.label + ' ↗</a>' +
+    '<a class="link-btn pbc" href="' + z.links.pbc.url + '" target="_blank"><span class="link-btn-dot"></span>' + z.links.pbc.label + ' ↗</a>' +
+    '</div></div>';
+}
+</script>
+</body>
+</html>
